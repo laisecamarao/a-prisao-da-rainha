@@ -14,7 +14,7 @@ export default function App() {
     </div>
   );
 }*/
-/*RODADA 3
+/*RODADA 3*//*
 import { useState } from "react";
 import CartaVigenere from "./components/CartaVigenere.jsx";
 import { rodadas, sortearCarta } from "./dados/rodadas.js";
@@ -29,3 +29,19 @@ export default function App() {
     </div>
   );
 }*/
+
+/*RODADA 3 COM DICA*/ 
+import { useState } from "react";
+import Fase from "./layout_cartas/fase1.jsx";
+import Carta from "./componentes/Carta.jsx";
+import { rodadas, sortearCarta } from "./dados/Rodadas.js";
+
+export default function App() {
+  const [carta] = useState(() => sortearCarta(rodadas[0]));
+
+  return (
+    <Fase titulo="A prisão da rainha" mestre={rodadas[0].mestre} dica={carta.dica}>
+      <Carta carta={carta} />
+    </Fase>
+  );
+}
