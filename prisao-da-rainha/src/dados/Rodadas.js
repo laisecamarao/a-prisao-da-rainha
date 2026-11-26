@@ -1,0 +1,1 @@
+/*Aqui ficam o conteúdo do jogo. Cada rodada tem um id, o nome do mestre, o tipo da cifra e uma lista de cartas. Cada carta tem o texto cifrado (cifrado), a resposta correta (solucao) e a chave usada (chave). A função sortearCarta escolhe uma carta da rodada ao acaso, o que faz o jogo mudar a cada partida. */

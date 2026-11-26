@@ -1,3 +1,6 @@
+/*Este é o componente raiz, que o Vite carrega no navegador. Ele sorteia uma carta da primeira rodada com useState(() => sortearCarta(rodadas[0])). A função passada ao useState roda só uma vez, então a carta não muda enquanto a página estiver aberta. Depois, o App entrega essa carta ao componente Carta. */
+
+
 import { useState } from 'react'
 import heroImg from './assets/hero.png'
 import reactLogo from './assets/react.svg'
@@ -18,6 +21,7 @@ function App() {
         <div>
           <h1>Get started</h1>
           <p>
+
             Edit <code>src/App.jsx</code> and save to test <code>HMR</code>
           </p>
         </div>
