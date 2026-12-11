@@ -17,7 +17,9 @@ export default function Carta({ carta, onAcerto }) {
   for (const c of carta.cifrado.replace(/\s/g, "")) {
     frequencia[c] = (frequencia[c] ?? 0) + 1;
   }
-  const frequenciaOrdenada = Object.entries(frequencia).sort((a, b) => b[1] - a[1]);
+  const frequenciaOrdenada = Object.entries(frequencia).sort(
+    (a, b) => b[1] - a[1],
+  );
 
   function letraCorreta(c) {
     return ALFABETO[carta.chave.indexOf(c)];
@@ -40,7 +42,10 @@ export default function Carta({ carta, onAcerto }) {
   return (
     <div>
       <h3>Carta cifrada</h3>
-      <p>Clique numa letra cifrada e depois na letra que você acha que ela representa.</p>
+      <p>
+        Clique numa letra cifrada e depois na letra que você acha que ela
+        representa.
+      </p>
 
       <div style={{ fontFamily: "monospace", fontSize: 20 }}>
         {[...carta.cifrado].map((c, i) =>
@@ -58,7 +63,7 @@ export default function Carta({ carta, onAcerto }) {
             >
               {c}
             </button>
-          )
+          ),
         )}
       </div>
 
@@ -67,7 +72,11 @@ export default function Carta({ carta, onAcerto }) {
         {[...carta.cifrado].map((c, i) => {
           if (c === " ") return <span key={i}>&nbsp;&nbsp;</span>;
           const letra = mapa[c];
-          const cor = !letra ? "#999" : letra === letraCorreta(c) ? "green" : "red";
+          const cor = !letra
+            ? "#999"
+            : letra === letraCorreta(c)
+              ? "green"
+              : "red";
           return (
             <span key={i} style={{ color: cor }}>
               {letra ?? c}
@@ -76,7 +85,9 @@ export default function Carta({ carta, onAcerto }) {
         })}
       </p>
 
-      <p>Letra selecionada: <strong>{selecionada ?? "nenhuma"}</strong></p>
+      <p>
+        Letra selecionada: <strong>{selecionada ?? "nenhuma"}</strong>
+      </p>
 
       <div>
         {[...ALFABETO].map((letra) => (
@@ -87,7 +98,9 @@ export default function Carta({ carta, onAcerto }) {
       </div>
 
       <h4>Tabela de frequência</h4>
-      <p>{frequenciaOrdenada.map(([letra, n]) => `${letra}: ${n}`).join(" · ")}</p>
+      <p>
+        {frequenciaOrdenada.map(([letra, n]) => `${letra}: ${n}`).join(" · ")}
+      </p>
 
       <button onClick={verificar}>Verificar</button>
 

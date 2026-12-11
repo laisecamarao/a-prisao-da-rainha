@@ -5,17 +5,14 @@ import { vigenereDecifrar } from "./vigenere.js";
 
 const r1 = substituicaoDecifrar(
   "BLVFBK LNTFRFMS MN MKMLEBRBQ",
-  "MARIBCDEFGHJKLNOPQSTUVWXYZ"
+  "MARIBCDEFGHJKLNOPQSTUVWXYZ",
 );
 console.assert(r1 === "ENVIEM NOTICIAS AO AMANHECER", r1);
 
 const r2 = vigenereDecifrar(
   "FDGR KOVO IQGN YSUE FQSM ZBZO GSDO IWGA KSST FFJE",
-  "ROSA"
+  "ROSA",
 ).replace(/\s/g, "");
-console.assert(
-  r2 === "OPORTADORCONHECEOCAMINHOPELORIOATEATORRE",
-  r2
-);
+console.assert(r2 === "OPORTADORCONHECEOCAMINHOPELORIOATEATORRE", r2);
 
 console.log("testes concluídos");

@@ -1,0 +1,347 @@
+/*
+  estilo.css — visual do jogo "A prisão da rainha"
+
+  Como funciona: cada classe (.nome) é um "rótulo" que os componentes usam
+  com className="nome". O CSS procura esses rótulos e aplica o visual.
+  Tudo que muda a aparência fica aqui, e a lógica (JSX/JS) não precisa mudar.
+
+  Paleta (pergaminho e tinta):
+    fundo sépia     #efe3c4
+    papel           #f8f0d8
+    marrom tinta    #3b2a1a
+    vinho           #6b1d1d
+    dourado/borda   #8a6a3a
+*/
+
+/* ---------- Estrutura geral ---------- */
+
+/* Tela inteira: cor de fundo e fonte com serifa (aparência de documento antigo) */
+body {
+  background: #efe3c4;
+  color: #3b2a1a;
+  font-family: Georgia, "Times New Roman", serif;
+}
+
+/* Container de cada tela (início, fase, fim): centraliza e limita a largura */
+.tela {
+  max-width: 760px;
+  margin: 0 auto;
+  padding: 24px;
+  text-align: center;
+}
+
+/* Títulos com a cor de tinta vinho */
+h1 {
+  color: #6b1d1d;
+  font-size: 2.2rem;
+  margin: 16px 0;
+}
+
+h3,
+h4 {
+  color: #6b1d1d;
+  margin: 12px 0 6px;
+}
+
+/* Linha separadora decorativa */
+hr {
+  border: none;
+  border-top: 1px solid #8a6a3a;
+  margin: 20px 0;
+}
+
+/* ---------- Cabeçalho da fase (mestre + imagem) ---------- */
+
+/* Organiza imagem e texto do mestre lado a lado */
+.fase-cabecalho {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 16px;
+}
+
+/* Moldura do retrato do mestre, com borda dupla de documento */
+.mestre-imagem {
+  width: 120px;
+  border: 4px double #6b4a22;
+  background: #f8f0d8;
+  padding: 4px;
+}
+
+/* ---------- Cartão (a folha com a mensagem) ---------- */
+
+/* Caixa que agrupa a carta: fundo de papel, borda dourada e sombra suave */
+.cartao {
+  background: #f8f0d8;
+  border: 2px solid #8a6a3a;
+  border-radius: 6px;
+  padding: 20px;
+  margin: 16px 0;
+  box-shadow: 0 4px 10px rgba(60, 40, 10, 0.25);
+}
+
+/* Texto cifrado e decifrado: monoespaçado, para as letras ficarem alinhadas */
+.texto-cifrado,
+.texto-decifrado {
+  font-family: "Courier New", Courier, monospace;
+  font-size: 22px;
+  letter-spacing: 2px;
+  word-break: break-word;
+}
+
+/* Espaço entre palavras no texto decifrado (quando o caractere é espaço) */
+.espaco {
+  display: inline-block;
+  width: 0.6em;
+}
+
+/* ---------- Letras e botões da cifra de substituição ---------- */
+
+/* Botão de cada letra cifrada (clicável) */
+.botao-letra {
+  min-width: 34px;
+  padding: 4px 6px;
+  margin: 2px;
+  border: 1px solid #8a6a3a;
+  border-radius: 4px;
+  background: #fbf5e3;
+  color: #3b2a1a;
+  font-family: "Courier New", Courier, monospace;
+  font-size: 18px;
+  cursor: pointer;
+}
+
+/* Efeito ao passar o mouse por cima */
+.botao-letra:hover {
+  background: #e9dcb8;
+}
+
+/* Letra cifrada escolhida no momento (fica em destaque) */
+.botao-letra.selecionada {
+  background: #6b1d1d;
+  color: #f8f0d8;
+  font-weight: bold;
+}
+
+/* Alfabeto de escolha: letras em linha, quebrando quando não cabe */
+.alfabeto {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 4px;
+  margin: 12px 0;
+}
+
+/* ---------- Cores de feedback das letras ---------- */
+
+/* Letra ainda não atribuída (cinza) */
+.letra-pendente {
+  color: #9a8a70;
+}
+
+/* Letra atribuída corretamente (verde-escuro) */
+.letra-certa {
+  color: #2e6b2e;
+  font-weight: bold;
+}
+
+/* Letra atribuída de forma errada (vermelho-escuro) */
+.letra-errada {
+  color: #a33a2a;
+  font-weight: bold;
+}
+
+/* ---------- Campos de texto e números ---------- */
+
+/* Campo de digitação (chave, deslocamento, mensagem) */
+.campo {
+  font: inherit;
+  padding: 6px 8px;
+  border: 1px solid #8a6a3a;
+  border-radius: 4px;
+  background: #fbf5e3;
+  color: #3b2a1a;
+}
+
+/* ---------- Botões gerais ---------- */
+
+/* Botão principal (Começar, Verificar, Próxima fase) */
+.botao {
+  font: inherit;
+  padding: 8px 18px;
+  margin: 4px;
+  border: none;
+  border-radius: 4px;
+  background: #6b1d1d;
+  color: #f8f0d8;
+  cursor: pointer;
+}
+
+/* Efeito ao passar o mouse no botão principal */
+.botao:hover {
+  background: #4f1414;
+}
+
+/* Botão secundário (Mostrar/Esconder dica) */
+.botao-secundario {
+  font: inherit;
+  padding: 6px 14px;
+  margin: 4px;
+  border: 1px solid #8a6a3a;
+  border-radius: 4px;
+  background: transparent;
+  color: #6b4a22;
+  cursor: pointer;
+}
+
+/* ---------- Dica e mensagens ---------- */
+
+/* Caixa da dica: barra lateral dourada, texto em itálico */
+.dica {
+  background: #e9dcb8;
+  border-left: 4px solid #6b4a22;
+  padding: 10px 14px;
+  margin: 12px auto;
+  max-width: 560px;
+  text-align: left;
+  font-style: italic;
+}
+
+/* Mensagem de acerto */
+.mensagem-certa {
+  color: #2e6b2e;
+  font-weight: bold;
+  margin: 10px 0;
+}
+
+/* Mensagem de erro */
+.mensagem-errada {
+  color: #a33a2a;
+  margin: 10px 0;
+}
+
+/* Tabela de frequência e outras informações de apoio */
+.apoio {
+  font-family: "Courier New", Courier, monospace;
+  color: #6b4a22;
+  font-size: 15px;
+}
+/* ---------- Moldura de TV ---------- */
+
+/* Sala escura ao redor da TV */
+body {
+  background: #0b0907;
+}
+
+/* Caixa externa: a borda da TV, com cantos arredondados e bordas internas */
+.tv {
+  width: fit-content;
+  margin: 24px auto;
+  padding: 28px;
+  border-radius: 36px;
+  background: linear-gradient(160deg, #4a3d2e, #211a13);
+  box-shadow: inset 0 0 0 4px #6b5a44, 0 20px 60px rgba(0, 0, 0, 0.7);
+}
+
+/* Área da tela: sempre 4:3. Ocupa até 80% da largura e não passa da altura da janela.
+   overflow: auto permite rolar quando a fase tiver mais conteúdo. */
+.tela-tv {
+  position: relative;
+  width: min(80vw, 100vh);
+  aspect-ratio: 4 / 3;
+  overflow: auto;
+  border-radius: 18px;
+  background: #efe3c4;
+  box-shadow: inset 0 0 40px rgba(0, 0, 0, 0.6);
+}
+
+/* Imagem da tela inicial e final: preenche a área da TV inteira */
+.imagem-tela {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* Botão transparente sobre o texto "Jogar" da imagem inicial.
+   top: 92.8% = 557 / 600, a altura do texto no SVG. */
+.botao-sobre-imagem {
+  position: absolute;
+  left: 50%;
+  top: 92.8%;
+  transform: translate(-50%, -50%);
+  padding: 10px 40px;
+  border: none;
+  border-radius: 6px;
+  background: transparent;
+  color: transparent;
+  font-size: 26px;
+  cursor: pointer;
+}
+
+.botao-sobre-imagem:hover {
+  background: rgba(236, 220, 180, 0.12);
+}
+
+/* Botão da tela final, perto da parte de baixo da TV */
+.botao-fim {
+  position: absolute;
+  left: 50%;
+  bottom: 10%;
+  transform: translateX(-50%);
+}
+
+/* ---------- Tutorial ---------- */
+
+/* Botão "?" no canto superior direito da tela */
+.botao-tutorial {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  z-index: 2;
+  width: 36px;
+  height: 36px;
+  border: 2px solid #8a6a3a;
+  border-radius: 50%;
+  background: #fbf5e3;
+  color: #6b1d1d;
+  font: bold 18px Georgia, serif;
+  cursor: pointer;
+}
+
+/* Camada escura que cobre a tela para destacar o tutorial */
+.sobreposicao {
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  background: rgba(20, 14, 8, 0.75);
+}
+
+/* Janela do tutorial, com a mesma aparência de papel da carta */
+.tutorial {
+  max-width: 520px;
+  padding: 24px;
+  border: 2px solid #8a6a3a;
+  border-radius: 6px;
+  background: #f8f0d8;
+  text-align: left;
+  box-shadow: 0 4px 10px rgba(60, 40, 10, 0.25);
+}
+
+.tutorial h2 {
+  margin-top: 0;
+  color: #6b1d1d;
+}
+
+.tutorial li {
+  margin: 6px 0;
+}
+
+.tutorial .botao {
+  display: block;
+  margin: 12px auto 0;
+}

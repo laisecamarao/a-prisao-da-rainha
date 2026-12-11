@@ -23,7 +23,9 @@ export default function CartaVigenere({ carta, onAcerto }) {
   return (
     <div>
       <h3>Carta cifrada (Vigenère)</h3>
-      <p>Descubra a palavra-chave. O texto decifrado muda a cada letra digitada.</p>
+      <p>
+        Descubra a palavra-chave. O texto decifrado muda a cada letra digitada.
+      </p>
 
       <p style={{ fontFamily: "monospace", fontSize: 20 }}>{carta.cifrado}</p>
 
